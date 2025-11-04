@@ -1,0 +1,43 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  8
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      picInitialiseDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+numberDensities
+{
+    e          0;
+    H+         0;
+};
+
+electronVolt true;
+temperature
+{
+    e          5;
+    H+         0.05;
+}
+
+InitializationModel Equipartition;
+
+EquipartitionCoeffs
+{
+    velocity (0 0 0);
+}
+
+solveMaxwellEquations true;
+initalizeLeapFrog true;
+clearParticles true;
+initalizeCollisionModels false;
+
+// ************************************************************************* //
